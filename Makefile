@@ -26,6 +26,10 @@ build-release: ## Build release binary (stripped, smaller size)
 test: ## Run all tests
 	@go test -race ./...
 
+.PHONY: lint
+lint: ## Run golangci-lint
+	@golangci-lint run ./...
+
 .PHONY: release-local
 release-local: ## Test goreleaser locally (no publish)
 	@goreleaser release --snapshot --clean

@@ -30,7 +30,7 @@ type jsonApiResponse struct {
 			Severity              string   `json:"severity"`
 			ShortDescription      string   `json:"short_description"`
 			Version               string   `json:"rule_version"`
-			ResultKeywordsExclude []string `jsonapi:"attribute" json:"result_keywords_exclude,omitempty"` //nolint:lll    // keywords used to exclude some results (e.g. false positives)
+			ResultKeywordsExclude []string `jsonapi:"attribute" json:"result_keywords_exclude,omitempty"` // nolint:lll    // keywords used to exclude some results (e.g. false positives)
 			FileSearchKeywords    []string `jsonapi:"attribute" json:"file_search_keywords,omitempty"`    // keywords used to select files for analysis
 		} `json:"attributes"`
 	} `json:"data"`

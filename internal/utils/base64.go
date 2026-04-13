@@ -19,7 +19,7 @@ func AddLineNumbers(code string) string {
 	lines := strings.Split(code, "\n")
 	var result strings.Builder
 	for i, line := range lines {
-		result.WriteString(fmt.Sprintf("%d: %s\n", i+1, line))
+		fmt.Fprintf(&result, "%d: %s\n", i+1, line)
 	}
 	return result.String()
 }

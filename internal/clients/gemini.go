@@ -5,9 +5,10 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/DataDog/datadog-saist/internal/model"
 	"github.com/google/generative-ai-go/genai"
 	"google.golang.org/api/option"
+
+	"github.com/DataDog/datadog-saist/internal/model"
 )
 
 type GeminiClient struct {

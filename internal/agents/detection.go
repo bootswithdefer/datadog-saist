@@ -9,10 +9,11 @@ import (
 	"sync"
 	"time"
 
+	pkgerrors "github.com/pkg/errors"
+
 	"github.com/DataDog/datadog-saist/internal/clients"
 	"github.com/DataDog/datadog-saist/internal/log"
 	"github.com/DataDog/datadog-saist/internal/model"
-	pkgerrors "github.com/pkg/errors"
 )
 
 // aIGatewayFallbackModel is the model used automatically when rate limit (429) is hit with AI Gateway.

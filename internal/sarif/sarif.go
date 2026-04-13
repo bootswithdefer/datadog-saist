@@ -6,9 +6,10 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/owenrumney/go-sarif/v2/sarif"
+
 	"github.com/DataDog/datadog-saist/internal/model"
 	"github.com/DataDog/datadog-saist/internal/model/api"
-	"github.com/owenrumney/go-sarif/v2/sarif"
 )
 
 const toolName = "datadog-ai-static-analyzer"

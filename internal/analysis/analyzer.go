@@ -9,6 +9,8 @@ import (
 	"sync"
 	"time"
 
+	"github.com/panjf2000/ants/v2"
+
 	"github.com/DataDog/datadog-saist/internal/agents"
 	"github.com/DataDog/datadog-saist/internal/clients"
 	"github.com/DataDog/datadog-saist/internal/llmcontext"
@@ -16,7 +18,6 @@ import (
 	"github.com/DataDog/datadog-saist/internal/model"
 	"github.com/DataDog/datadog-saist/internal/model/api"
 	"github.com/DataDog/datadog-saist/internal/sarif"
-	"github.com/panjf2000/ants/v2"
 )
 
 type fileMeta struct {

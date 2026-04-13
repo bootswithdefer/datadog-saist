@@ -179,7 +179,7 @@ func getStacktrace(err error) errors.StackTrace {
 			return stackTracer.StackTrace()
 		}
 
-		// nolint: gocritic
+		//nolint: gocritic
 		if joinErr, ok := testedErr.(UnwrapJoin); ok {
 			errorsToTest = append(errorsToTest, joinErr.Unwrap()...)
 		} else if joinErr, ok := testedErr.(UnwrapMultierror); ok {

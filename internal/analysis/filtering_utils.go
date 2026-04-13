@@ -9,8 +9,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/DataDog/datadog-saist/internal/model"
 	"github.com/bmatcuk/doublestar/v4"
+
+	"github.com/DataDog/datadog-saist/internal/model"
 )
 
 const (

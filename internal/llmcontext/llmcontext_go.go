@@ -4,9 +4,10 @@ import (
 	_ "embed"
 	"strings"
 
-	"github.com/DataDog/datadog-saist/internal/model"
 	treesitter "github.com/tree-sitter/go-tree-sitter"
 	treesittergo "github.com/tree-sitter/tree-sitter-go/bindings/go"
+
+	"github.com/DataDog/datadog-saist/internal/model"
 )
 
 var GoFunctionsToNotRegister = map[string]struct{}{

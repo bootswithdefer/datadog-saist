@@ -14,10 +14,11 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/DataDog/datadog-saist/internal/log"
-	"github.com/DataDog/datadog-saist/internal/model"
 	"github.com/go-git/go-git/v5/plumbing/format/gitignore"
 	"github.com/karrick/godirwalk"
+
+	"github.com/DataDog/datadog-saist/internal/log"
+	"github.com/DataDog/datadog-saist/internal/model"
 )
 
 // FileDiscoverer handles file discovery and metadata generation

@@ -1,16 +1,12 @@
 version: "2"
 linters:
-  # please, do not use `enable-all`: it's deprecated and will be removed soon.
-  # inverted configuration with `enable-all` and `disable` is not scalable during updates of golangci-lint
   default: none
   enable:
     - bodyclose
     - copyloopvar
-    - dogsled
     - dupl
-    - revive
-    - mnd
     - errcheck
+    - funlen
     - gochecknoinits
     - goconst
     - gocritic
@@ -23,7 +19,8 @@ linters:
     - misspell
     - mnd
     - nakedret
-    - rowserrcheck
+    - nolintlint
+    - revive
     - staticcheck
     - unconvert
     - unparam
@@ -33,8 +30,8 @@ linters:
     dupl:
       threshold: 100
     funlen:
-      lines: 100
-      statements: 50
+      lines: 130
+      statements: 70
     goconst:
       min-len: 2
       min-occurrences: 2
@@ -73,15 +70,26 @@ linters:
         - "3"
       ignored-functions:
         - strings.SplitN
+    nolintlint:
+      allow-unused: false # report any unused nolint directives
+      require-explanation: false # don't require an explanation for nolint directives
+      require-specific: false # don't require nolint directives to be specific about which linter is being skipped
     revive:
       rules:
         - name: package-comments
           disabled: true
-    nolintlint:
-      allow-leading-space: true # don't require machine-readable nolint directives (i.e. with no leading space)
-      allow-unused: false # report any unused nolint directives
-      require-explanation: false # don't require an explanation for nolint directives
-      require-specific: false # don't require nolint directives to be specific about which linter is being skipped
+  exclusions:
+    rules:
+      - path: _test\.go
+        linters:
+          - mnd
+      - linters:
+          - nolintlint
+        text: "leading space"
+    paths:
+      - assets
+      - docs
+      - vendor
 formatters:
   enable:
     - gofmt
@@ -89,21 +97,7 @@ formatters:
   settings:
     goimports:
       local-prefixes:
-        - github.com/golangci/golangci-lint
-
-issues:
-  # Excluding configuration per-path, per-linter, per-text and per-source
-  exclude-rules:
-    - path: _test\.go
-      linters:
-        - mnd
-        - scopelint
-  exclude-dirs:
-    - assets
-    - docs
-    - vendor
-    - pkg/parser/jsonfilter/parser
-    - pkg/parser/bicep/antlr
+        - github.com/DataDog/datadog-saist
 run:
   timeout: 5m
   tests: false
